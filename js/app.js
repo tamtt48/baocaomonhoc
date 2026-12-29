@@ -1394,7 +1394,7 @@ window.openExportQuickMenu = function() {
         <button class="btn btn-primary" style="padding:14px 10px;justify-content:center;font-size:13.5px;flex-direction:column;gap:6px" onclick="closeModal(); exportWord(false)">
           <span style="font-size:24px">📄</span>
           <strong>Tải File Word (.doc)</strong>
-          <span style="font-size:11px;opacity:0.9">Kèm đầy đủ biểu đồ & 7 phần chính thức</span>
+          <span style="font-size:11px;opacity:0.9">Kèm đầy đủ biểu đồ & 5 phần chính thức</span>
         </button>
         <button class="btn btn-success" style="padding:14px 10px;justify-content:center;font-size:13.5px;flex-direction:column;gap:6px" onclick="closeModal(); exportPDF()">
           <span style="font-size:24px">🖨️</span>
@@ -3305,7 +3305,7 @@ function renderExport() {
         <div>
           <div class="icon">📄</div>
           <h4>Báo Cáo Word (.doc)</h4>
-          <p>Mẫu văn bản hành chính quy chuẩn THPT FPT Cần Thơ: Đầy đủ 7 phần chuyên sâu (I đến VII), Bảng phân tích ma trận đề, Phổ điểm 10 khoảng, So sánh 5 kỳ, Mô hình dự báo 3 kịch bản, Cảnh báo sớm EWS, Ma trận kế hoạch 7 cột, Danh sách 100% học sinh và biểu đồ trực quan.</p>
+          <p>Mẫu văn bản hành chính quy chuẩn THPT FPT Cần Thơ: Đầy đủ 5 phần chuyên sâu (I đến V), Bảng phân tích ma trận đề, Phổ điểm 10 khoảng, So sánh 5 kỳ, Biểu đồ cột, Kiến nghị và Danh sách 100% học sinh.</p>
         </div>
         <div style="width:100%;display:flex;flex-direction:column;gap:8px">
           <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="exportWord(false)">
@@ -3473,49 +3473,9 @@ function buildSubjectReportHTML(sb, forPrint) {
         </table>
       </div>
 
-      <!-- PHẦN I: ĐẶC ĐIỂM VÀ PHẠM VI DỮ LIỆU -->
+      <!-- PHẦN I: KẾT QUẢ THỐNG KÊ CHUNG & CÁC CHỈ SỐ ĐO LƯỜNG GIÁO DỤC -->
       <h3 style="font-size:12.5pt;color:#004f9e;border-left:4px solid #004f9e;padding-left:8px;margin-top:18px">
-        I. Đặc điểm và phạm vi dữ liệu
-      </h3>
-      <p style="margin:4px 0 8px;font-size:10.5pt">
-        Dữ liệu kết quả kiểm tra được thu thập và tự động rà soát, chuẩn hóa theo quy chuẩn quản lý chuyên môn của Trường THPT FPT Cần Thơ:
-      </p>
-      <table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse;width:100%;font-size:9.5pt;margin-bottom:12px">
-        <tr style="background:#f1f5f9;font-weight:bold;text-align:center">
-          <th style="width:25%">Hạng mục rà soát dữ liệu</th>
-          <th style="width:25%">Chỉ số ghi nhận</th>
-          <th style="width:25%">Tình trạng kỹ thuật</th>
-          <th style="width:25%">Ghi chú xác minh</th>
-        </tr>
-        <tr>
-          <td>Tổng số học sinh tiếp nhận</td>
-          <td style="text-align:center;font-weight:bold">${sStats.n} học sinh</td>
-          <td style="text-align:center;color:#00904b;font-weight:bold">✓ Hợp lệ 100%</td>
-          <td>Dữ liệu định danh lớp và điểm số đầy đủ</td>
-        </tr>
-        <tr>
-          <td>Số lớp học tham gia kiểm tra</td>
-          <td style="text-align:center;font-weight:bold">${clList.length} lớp (${clList.join(', ')})</td>
-          <td style="text-align:center;color:#00904b;font-weight:bold">✓ Đồng bộ</td>
-          <td>Toàn bộ các lớp thuộc khối 12 THPT FPT Cần Thơ</td>
-        </tr>
-        <tr>
-          <td>Số học sinh thiếu điểm / Bất thường</td>
-          <td style="text-align:center;font-weight:bold">0 trường hợp</td>
-          <td style="text-align:center;color:#00904b;font-weight:bold">✓ Không có lỗi</td>
-          <td>Điểm số nằm trọn vẹn trong thang điểm chuẩn [0,0 – 10,0]</td>
-        </tr>
-        <tr>
-          <td>Trùng lặp dữ liệu / Độc bản</td>
-          <td style="text-align:center;font-weight:bold">0 bản ghi trùng</td>
-          <td style="text-align:center;color:#00904b;font-weight:bold">✓ Duy nhất</td>
-          <td>Mỗi học sinh được thống kê đúng 1 lần cho đợt kiểm tra này</td>
-        </tr>
-      </table>
-
-      <!-- PHẦN II: KẾT QUẢ THỐNG KÊ CHUNG & CÁC CHỈ SỐ ĐO LƯỜNG GIÁO DỤC -->
-      <h3 style="font-size:12.5pt;color:#004f9e;border-left:4px solid #004f9e;padding-left:8px;margin-top:18px">
-        II. Kết quả thống kê chung & các chỉ số đo lường giáo dục
+        I. Kết quả thống kê chung & các chỉ số đo lường giáo dục
       </h3>
       <table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse;width:100%;font-size:9.5pt;margin-bottom:10px">
         <tr style="background:#0054A6;color:#ffffff;font-weight:bold;text-align:center">
@@ -3647,9 +3607,9 @@ function buildSubjectReportHTML(sb, forPrint) {
         </tr>
       </table>
 
-      <!-- PHẦN III: PHÂN TÍCH CHẤT LƯỢNG THEO LỚP VÀ MÔN HỌC -->
+      <!-- PHẦN II: PHÂN TÍCH CHẤT LƯỢNG THEO LỚP VÀ MÔN HỌC -->
       <h3 style="font-size:12.5pt;color:#004f9e;border-left:4px solid #004f9e;padding-left:8px;margin-top:18px">
-        III. Phân tích chất lượng theo lớp và môn học
+        II. Phân tích chất lượng theo lớp và môn học
       </h3>
       <h4 style="font-size:11pt;color:#0054a6;margin:10px 0 6px">1. Bảng phân tích chi tiết các lớp:</h4>
       <table border="1" cellspacing="0" cellpadding="5" style="border-collapse:collapse;width:100%;font-size:9.5pt;margin-bottom:12px">
@@ -3759,9 +3719,9 @@ function buildSubjectReportHTML(sb, forPrint) {
         </tr>
       </table>
 
-      <!-- PHẦN IV: SO SÁNH VÀ ĐỐI CHIẾU KẾT QUẢ -->
+      <!-- PHẦN III: SO SÁNH VÀ ĐỐI CHIẾU KẾT QUẢ -->
       <h3 style="font-size:12.5pt;color:#004f9e;border-left:4px solid #004f9e;padding-left:8px;margin-top:18px">
-        IV. So sánh và đối chiếu kết quả
+        III. So sánh và đối chiếu kết quả
       </h3>
       <table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse;width:100%;font-size:9.5pt;margin-bottom:12px">
         <tr style="background:#f1f5f9;font-weight:bold;text-align:center">
@@ -3794,63 +3754,9 @@ function buildSubjectReportHTML(sb, forPrint) {
         </tr>
       </table>
 
-      <!-- PHẦN V: XU HƯỚNG, DỰ BÁO 3 KỊCH BẢN VÀ HỆ THỐNG CẢNH BÁO SỚM -->
+      <!-- PHẦN IV: BIỂU ĐỒ CỘT ĐIỂM THEO LỚP -->
       <h3 style="font-size:12.5pt;color:#004f9e;border-left:4px solid #004f9e;padding-left:8px;margin-top:18px">
-        V. Xu hướng, dự báo 3 kịch bản và hệ thống cảnh báo sớm
-      </h3>
-      <h4 style="font-size:11pt;color:#0054a6;margin:10px 0 6px">1. Mô hình dự báo 3 kịch bản cho kỳ tiếp theo (${esc(fc.nextExam.short)}):</h4>
-      <table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse;width:100%;font-size:9.5pt;margin-bottom:12px">
-        <tr style="background:#0054A6;color:#ffffff;font-weight:bold;text-align:center">
-          <th style="width:25%">Kịch bản dự báo</th>
-          <th style="width:18%">ĐTB dự báo</th>
-          <th style="width:18%">Tỉ lệ đạt dự kiến</th>
-          <th style="width:39%">Điều kiện & Hành động bảo đảm</th>
-        </tr>
-        <tr style="background:#f0fdf4">
-          <td style="font-weight:bold;color:#166534">🚀 Kịch bản Tích cực (Đột phá)</td>
-          <td style="text-align:center;font-weight:bold;color:#166534">${fm(fc.scenarios.optimistic.predictedMean)} điểm (+${fm(fc.scenarios.optimistic.predictedMean - sStats.mean)})</td>
-          <td style="text-align:center;font-weight:bold;color:#166534">${pc(fc.scenarios.optimistic.predictedPass)}</td>
-          <td>Triển khai đồng bộ 3 mô hình can thiệp; 65% học sinh yếu bứt phá vượt chuẩn</td>
-        </tr>
-        <tr style="background:#eff6ff">
-          <td style="font-weight:bold;color:#1e40af">⚖️ Kịch bản Cơ sở (Xu thế tự nhiên)</td>
-          <td style="text-align:center;font-weight:bold;color:#1e40af">${fm(fc.scenarios.baseline.predictedMean)} điểm (+${fm(fc.scenarios.baseline.predictedMean - sStats.mean)})</td>
-          <td style="text-align:center;font-weight:bold;color:#1e40af">${pc(fc.scenarios.baseline.predictedPass)}</td>
-          <td>Giữ vững tiến độ giảng dạy và kiểm tra; phát triển ổn định theo quán tính học tập</td>
-        </tr>
-        <tr style="background:#fef2f2">
-          <td style="font-weight:bold;color:#991b1b">⚠️ Kịch bản Bất lợi (Rủi ro)</td>
-          <td style="text-align:center;font-weight:bold;color:#991b1b">${fm(fc.scenarios.conservative.predictedMean)} điểm (${fm(fc.scenarios.conservative.predictedMean - sStats.mean)})</td>
-          <td style="text-align:center;font-weight:bold;color:#991b1b">${pc(fc.scenarios.conservative.predictedPass)}</td>
-          <td>Thiếu đôn đốc nhóm hổng kiến thức căn bản, số HS trượt chuẩn có nguy cơ tăng</td>
-        </tr>
-      </table>
-
-      <h4 style="font-size:11pt;color:#dc2626;margin:10px 0 6px">2. Hệ thống cảnh báo sớm học sinh có nguy cơ trượt chuẩn (${fc.warningList.length} học sinh):</h4>
-      <table border="1" cellspacing="0" cellpadding="5" style="border-collapse:collapse;width:100%;font-size:9pt;margin-bottom:12px">
-        <tr style="background:#fee2e2;font-weight:bold;text-align:center">
-          <th style="width:6%">STT</th>
-          <th style="width:26%">Họ và tên</th>
-          <th style="width:10%">Lớp</th>
-          <th style="width:10%">Điểm</th>
-          <th style="width:20%">Mức độ cảnh báo</th>
-          <th style="width:28%">Biện pháp can thiệp bắt buộc</th>
-        </tr>
-        ${fc.warningList.map((item, idx) => `
-          <tr style="text-align:center">
-            <td>${idx + 1}</td>
-            <td style="text-align:left;font-weight:bold;padding-left:6px">${esc(item.s.name)}</td>
-            <td>${esc(item.s.cls)}</td>
-            <td style="font-weight:bold;color:${item.s.score < 3 ? '#dc2626' : '#d97706'}">${item.s.score}</td>
-            <td style="font-weight:bold;color:${item.level === 'critical' ? '#dc2626' : item.level === 'high' ? '#ea580c' : '#d97706'}">${item.levelLabel}</td>
-            <td style="text-align:left;padding-left:6px">${item.action}</td>
-          </tr>
-        `).join('')}
-      </table>
-
-      <!-- PHẦN VI: BIỂU ĐỒ CỘT ĐIỂM THEO LỚP -->
-      <h3 style="font-size:12.5pt;color:#004f9e;border-left:4px solid #004f9e;padding-left:8px;margin-top:18px">
-        VI. Biểu đồ cột điểm theo lớp
+        IV. Biểu đồ cột điểm theo lớp
       </h3>
       <h4 style="font-size:11pt;color:#0054a6;margin:10px 0 6px">1. Biểu đồ cột Điểm trung bình các lớp môn ${sb} (ĐTB ${gradeReportLabel}: ${fm(sStats.mean)} điểm):</h4>
 
@@ -4003,23 +3909,15 @@ function buildSubjectReportHTML(sb, forPrint) {
             <span style="color:#dc2626;font-weight:bold">■ Yếu (&lt;${f1(cfg.tb)})</span>
           </td>
         </tr>
-      </table>
+      </table>` : ''}
 
-      <!-- KHUNG SVG VECTOR DÀNH CHO XEM TRƯỚC, IN PDF VÀ WORD -->
-      <div style="border:1px solid #cbd5e1;border-radius:6px;padding:12px;background:#ffffff;margin-bottom:14px">
-        <div style="font-size:9.5pt;font-weight:bold;margin-bottom:8px;text-align:center;color:#004f9e">
-          CƠ CẤU PHÂN TẦNG TỶ LỆ HỌC SINH THEO TỪNG LỚP (VECTOR)
-        </div>
-        <div style="height:${Math.max(220, clList.length * 36 + 65)}px">${getSvgStack(clList, perList, tColors)}</div>
-      </div>` : ''}
-
-      <!-- PHẦN VII: KIẾN NGHỊ ĐỐI VỚI TỔ CHUYÊN MÔN, NHÀ TRƯỜNG VÀ CƠ QUAN QUẢN LÝ -->
+      <!-- PHẦN V: KIẾN NGHỊ VÀ ĐỀ XUẤT CỦA TỔ CHUYÊN MÔN -->
       <h3 style="font-size:12.5pt;color:#004f9e;border-left:4px solid #004f9e;padding-left:8px;margin-top:18px">
-        VII. Kiến nghị đối với tổ chuyên môn, nhà trường và cơ quan quản lý
+        V. Kiến nghị và đề xuất của tổ chuyên môn
       </h3>
       <table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse;width:100%;font-size:9.5pt;margin-bottom:14px">
         <tr style="background:#f1f5f9;font-weight:bold;text-align:center">
-          <th style="width:28%">Cấp quản lý</th>
+          <th style="width:28%">Đơn vị đề xuất</th>
           <th style="width:72%">Nội dung kiến nghị & Đề xuất hành động</th>
         </tr>
         <tr>
@@ -4028,21 +3926,6 @@ function buildSubjectReportHTML(sb, forPrint) {
             • Phân công giáo viên chuyên trách quản lý chặt chẽ 3 nhóm can thiệp (Kèm 1-1, VIP, Phụ đạo).<br>
             • Rà soát và cập nhật ngân hàng câu hỏi, bổ sung các dạng bài tập bám sát ma trận đề kiểm tra định kỳ.<br>
             • Tổ chức sinh hoạt chuyên môn theo nghiên cứu bài học, chia sẻ phương pháp giảng dạy dạng bài nhận biết và thông hiểu.
-          </td>
-        </tr>
-        <tr>
-          <td><strong>2. Ban Giám hiệu Nhà trường</strong></td>
-          <td>
-            • Bố trí thời khóa biểu và phòng học riêng cho các buổi phụ đạo tập trung vào chiều Thứ 3 và Thứ 5.<br>
-            • Chỉ đạo giáo viên chủ nhiệm phối hợp chặt chẽ với phụ huynh của nhóm học sinh có nguy cơ cảnh báo sớm.<br>
-            • Khen thưởng kịp thời các lớp học và học sinh có tiến bộ vượt bậc qua từng đợt kiểm tra.
-          </td>
-        </tr>
-        <tr>
-          <td><strong>3. Sở Giáo dục & Đào tạo</strong></td>
-          <td>
-            • Tiếp tục cung cấp nguồn đề thi tham khảo chuẩn hóa bám sát cấu trúc đề thi Tốt nghiệp THPT mới.<br>
-            • Tổ chức các đợt tập huấn chuyên sâu về kỹ thuật xây dựng ma trận đề và đo lường đánh giá giáo dục hiện đại.
           </td>
         </tr>
       </table>
@@ -4191,7 +4074,7 @@ window.exportWord = function(isAll) {
 
   downloadFile('\ufeff' + fullWordHTML, fileName, 'application/msword;charset=utf-8');
   saveLastReport(currentSubject, currentExam, isAll ? 'Tải Word 5 môn' : `Tải Word môn ${currentSubject}`);
-  toast(`Đã xuất file Word báo cáo ${isAll ? 'Tổng hợp 5 môn' : `môn ${currentSubject}`} (${curEx.short}) đầy đủ 7 phần & biểu đồ!`);
+  toast(`Đã xuất file Word báo cáo ${isAll ? 'Tổng hợp 5 môn' : `môn ${currentSubject}`} (${curEx.short}) đầy đủ 5 phần & biểu đồ!`);
 };
 
 // ===== PDF & MODAL PREVIEW =====
