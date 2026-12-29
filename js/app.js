@@ -3760,14 +3760,6 @@ function buildSubjectReportHTML(sb, forPrint) {
       </h3>
       <h4 style="font-size:11pt;color:#0054a6;margin:10px 0 6px">1. Biểu đồ cột Điểm trung bình các lớp môn ${sb} (ĐTB ${gradeReportLabel}: ${fm(sStats.mean)} điểm):</h4>
 
-      <!-- BIỂU ĐỒ CỘT VECTOR SVG ĐỘ PHÂN GIẢI CAO (XEM TRƯỚC VÀ IN/PDF/WORD) -->
-      <div style="border:1px solid #cbd5e1;border-radius:6px;padding:12px;background:#ffffff;margin-bottom:12px">
-        <div style="font-size:10pt;font-weight:bold;margin-bottom:8px;text-align:center;color:#004f9e">
-          ĐỒ THỊ CỘT VECTOR SO SÁNH ĐIỂM TRUNG BÌNH CÁC LỚP — MÔN ${sb.toUpperCase()} ${currentGrade === 'ALL' ? '(TOÀN TRƯỜNG)' : `(KHỐI ${currentGrade})`}
-        </div>
-        <div style="height:240px">${getSvgMean(clList, perList, sStats.mean, tColors)}</div>
-      </div>
-
       <!-- ĐỒ THỊ CỘT NATIVE TABLE CÓ BARS MÀU CHUẨN (TƯƠNG THÍCH 100% MICROSOFT WORD, WEB VÀ BẢN IN, KHÔNG BAO GIỜ BỊ CO RÚT CHIỀU CAO) -->
       <table style="width:100%;border-collapse:collapse;margin:10px 0 14px;background:#ffffff;border:1px solid #cbd5e1">
         <tr>
