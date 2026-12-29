@@ -45,11 +45,11 @@ baocaomonhoc/
    - Biểu đồ phổ điểm toàn khối và từng lớp, tỉ lệ 4 tầng và so sánh chênh lệch giữa các lớp.
 
 3. **🏷️ Phân tầng 4 nhóm & Dự báo xu hướng**:
-   - 🟢 **Giỏi** (≥ 8.0) · 🔵 **Khá** (6.5 – 7.9) · 🟡 **Trung bình** (5.0 – 6.4) · 🔴 **Yếu** (< 5.0).
+   - 🟢 **Tốt** (≥ 8.0) · 🔵 **Khá** (6.5 – 7.9) · 🟡 **Đạt** (5.0 – 6.4) · 🔴 **Chưa đạt** (< 5.0).
    - Phát hiện nhóm cận tầng và cảnh báo sớm nguy cơ rớt chuẩn.
 
 4. **💡 Kế hoạch giải pháp sư phạm & Xuất báo cáo đa định dạng**:
-   - Đề xuất tự động cho nhóm Yếu (VIP nâng hạng, Phụ đạo tập trung, Kèm 1-1) và nhóm Giỏi (Tự học nâng cao, Đội tuyển HSG/STEM, Mentor trợ giảng).
+   - Đề xuất tự động cho nhóm Chưa đạt (VIP nâng hạng, Phụ đạo tập trung, Kèm 1-1) và nhóm Tốt (Tự học nâng cao, Đội tuyển HSG/STEM, Mentor trợ giảng).
    - Xuất báo cáo **Word (.doc)**, **PDF (in A4)**, và **Excel (.xlsx)** nhiều sheet chuẩn mẫu.
 
 ---

@@ -175,10 +175,10 @@ const EXAMS = [
 let currentExam = 'GK1';
 
 const TIERS = [
-  { k: 'gioi', label: 'Giỏi' },
+  { k: 'gioi', label: 'Tốt' },
   { k: 'kha', label: 'Khá' },
-  { k: 'tb', label: 'Trung bình' },
-  { k: 'yeu', label: 'Yếu' }
+  { k: 'tb', label: 'Đạt' },
+  { k: 'yeu', label: 'Chưa đạt' }
 ];
 
 let allData = {};
@@ -744,10 +744,10 @@ function stats(list, cfg) {
 
   // 5 khoảng điểm chuẩn theo quy định kiểm tra đánh giá của Bộ/Sở:
   // 1. Dưới 3.0: Kém (Cần kèm 1-1 khẩn cấp)
-  // 2. Từ 3.0 đến dưới 5.0: Yếu (Cần VIP & Phụ đạo)
-  // 3. Từ 5.0 đến dưới 6.5: Trung bình (Tự học có hướng dẫn)
+  // 2. Từ 3.0 đến dưới 5.0: Chưa đạt (Cần VIP & Phụ đạo)
+  // 3. Từ 5.0 đến dưới 6.5: Đạt (Tự học có hướng dẫn)
   // 4. Từ 6.5 đến dưới 8.0: Khá (Tự học định hướng)
-  // 5. Từ 8.0 đến 10.0: Giỏi (Tự học nâng cao)
+  // 5. Từ 8.0 đến 10.0: Tốt (Tự học nâng cao)
   const bins5 = {
     under3: list.filter(s => s.score < 3.0).length,
     from3to5: list.filter(s => s.score >= 3.0 && s.score < 5.0).length,
@@ -1472,12 +1472,12 @@ function renderOverview() {
     ins.push(`Lớp cao nhất là <strong>${esc(so[0].c)}</strong> (ĐTB: ${fm(so[0].st.mean)}), thấp nhất là <strong>${esc(so[so.length-1].c)}</strong> (ĐTB: ${fm(so[so.length-1].st.mean)}), chênh lệch <strong>${fm(so[0].st.mean - so[so.length-1].st.mean)}</strong> điểm.`);
     const wk = [...per].sort((a,b) => (b.st.c.yeu/b.st.n) - (a.st.c.yeu/a.st.n))[0];
     if (wk.st.c.yeu > 0) {
-      ins.push(`Lớp <strong>${esc(wk.c)}</strong> có tỉ lệ học sinh Yếu cao nhất: ${wk.st.c.yeu}/${wk.st.n} HS (${pc(wk.st.c.yeu/wk.st.n)}) — Cần ưu tiên bố trí phụ đạo.`);
+      ins.push(`Lớp <strong>${esc(wk.c)}</strong> có tỉ lệ học sinh Chưa đạt cao nhất: ${wk.st.c.yeu}/${wk.st.n} HS (${pc(wk.st.c.yeu/wk.st.n)}) — Cần ưu tiên bố trí phụ đạo.`);
     }
   }
   const np = nearList().filter(x => x.from === 'yeu').length;
   if (np > 0) {
-    ins.push(`Có <strong>${np}</strong> học sinh Yếu sát ngưỡng đạt (chỉ thiếu ≤0.5 điểm) — Đây là nhóm đối tượng vàng của Lớp VIP nâng hạng.`);
+    ins.push(`Có <strong>${np}</strong> học sinh Chưa đạt sát ngưỡng đạt (chỉ thiếu ≤0.5 điểm) — Đây là nhóm đối tượng vàng của Lớp VIP nâng hạng.`);
   }
 
   function rowC(c, s, cls) {
@@ -1509,7 +1509,7 @@ function renderOverview() {
     <div><p class="l">Điểm TB (Mean)</p><p class="v">${fm(all.mean)}</p><p class="s">Trung vị (Med/Q2): ${fm(all.med)}</p></div>
     <div><p class="l">Độ lệch (SD) · Phương sai</p><p class="v">${fm(all.sd)}</p><p class="s">Var: ${fm(all.variance)} · Min: ${fm(all.min)} · Max: ${fm(all.max)}</p></div>
     <div><p class="l">Phân vị Q1 – Q3</p><p class="v">${fm(all.q1)} – ${fm(all.q3)}</p><p class="s">Khoảng IQR: ${fm(all.iqr)} điểm</p></div>
-    <div><p class="l">Tỉ lệ đạt (≥${f1(cfg.tb)})</p><p class="v">${pc(all.pass)}</p><p class="s">${all.n - all.c.yeu}/${all.n} HS · Giỏi (≥8.0): ${pc(all.high)}</p></div>
+    <div><p class="l">Tỉ lệ đạt (≥${f1(cfg.tb)})</p><p class="v">${pc(all.pass)}</p><p class="s">${all.n - all.c.yeu}/${all.n} HS · Tốt (≥8.0): ${pc(all.high)}</p></div>
   </div>
   <div class="grid2">
     <section class="block">
@@ -1540,7 +1540,7 @@ function renderOverview() {
         <tr><td style="padding:4px 6px;font-weight:700;color:#ea580c">3.0 – &lt; 5.0 điểm</td><td style="text-align:center;font-weight:700;color:#ea580c">${all.bins5.from3to5} HS</td><td style="text-align:center">${pc(all.bins5.from3to5/all.n)}</td><td>⭐ Lớp VIP &amp; 📚 Phụ đạo</td></tr>
         <tr><td style="padding:4px 6px;font-weight:700;color:#d97706">5.0 – &lt; 6.5 điểm</td><td style="text-align:center;font-weight:700;color:#d97706">${all.bins5.from5to65} HS</td><td style="text-align:center">${pc(all.bins5.from5to65/all.n)}</td><td>🧭 Tự học có hướng dẫn</td></tr>
         <tr><td style="padding:4px 6px;font-weight:700;color:#0054a6">6.5 – &lt; 8.0 điểm</td><td style="text-align:center;font-weight:700;color:#0054a6">${all.bins5.from65to8} HS</td><td style="text-align:center">${pc(all.bins5.from65to8/all.n)}</td><td>🌱 Tự học định hướng (Khá)</td></tr>
-        <tr><td style="padding:4px 6px;font-weight:700;color:#00904b">8.0 – 10.0 điểm</td><td style="text-align:center;font-weight:700;color:#00904b">${all.bins5.from8to10} HS</td><td style="text-align:center">${pc(all.bins5.from8to10/all.n)}</td><td>🌱 Tự học nâng cao (Giỏi)</td></tr>
+        <tr><td style="padding:4px 6px;font-weight:700;color:#00904b">8.0 – 10.0 điểm</td><td style="text-align:center;font-weight:700;color:#00904b">${all.bins5.from8to10} HS</td><td style="text-align:center">${pc(all.bins5.from8to10/all.n)}</td><td>🌱 Tự học nâng cao (Tốt)</td></tr>
       </table>
     </section>
   </div>
@@ -1563,10 +1563,10 @@ function renderOverview() {
             <th class="n">Độ lệch (SD)</th>
             <th class="n">Phương sai</th>
             <th class="n">Q1 – Q3</th>
-            <th class="n">🟢 Giỏi</th>
+            <th class="n">🟢 Tốt</th>
             <th class="n">🔵 Khá</th>
             <th class="n">🟡 TB</th>
-            <th class="n">🔴 Yếu</th>
+            <th class="n">🔴 Chưa đạt</th>
             <th class="n">Tỉ lệ đạt</th>
             <th>Cơ cấu</th>
           </tr>
@@ -2011,7 +2011,7 @@ function getForecastingData(sb = currentSubject, ex = currentExam) {
       predictedMean: Math.min(10, Math.round((mean + 0.35) * 100) / 100),
       predictedPass: Math.min(1.0, Math.round((pass + 0.03) * 1000) / 1000),
       riskCount: Math.max(0, Math.round(curStats.c.yeu * 0.35)),
-      desc: 'Triển khai đồng bộ 3 mô hình can thiệp (Kèm 1-1, VIP, Phụ đạo) kết hợp tài liệu tự học. Dự kiến 65% học sinh yếu bứt phá đạt chuẩn.'
+      desc: 'Triển khai đồng bộ 3 mô hình can thiệp (Kèm 1-1, VIP, Phụ đạo) kết hợp tài liệu tự học. Dự kiến 65% học sinh chưa đạt bứt phá đạt chuẩn.'
     },
     baseline: {
       label: 'Kịch bản Cơ sở (Xu thế tự nhiên)',
@@ -2431,7 +2431,7 @@ function renderSolutions() {
           <span>🧭 4. Tự Học Có Hướng Dẫn (5.0 – Dưới 7.0 điểm)</span>
           <span class="sol-tag" style="background:var(--kha);color:#fff">${listTuHocHuongDan.length} HS</span>
         </h4>
-        <p><strong>Đối tượng:</strong> Điểm từ 5.0 đến dưới 7.0 (nắm được kiến thức cơ bản, cần bứt phá lên mức Khá - Giỏi).</p>
+        <p><strong>Đối tượng:</strong> Điểm từ 5.0 đến dưới 7.0 (nắm được kiến thức cơ bản, cần bứt phá lên mức Khá - Tốt).</p>
         <ul>
           <li><strong>Nội dung:</strong> Cung cấp tài liệu và phiếu học tập tự luyện theo từng chuyên đề.</li>
           <li><strong>Hướng dẫn:</strong> Giáo viên bộ môn định hướng phương pháp tư duy và tự giải bài tập.</li>
@@ -2456,9 +2456,9 @@ function renderSolutions() {
       <div class="sol-card nang-cao">
         <h4>
           <span>🌱 5. Tự Học (Từ 7.0 điểm trở lên)</span>
-          <span class="sol-tag" style="background:var(--gioi);color:#fff">${listTuHoc.length} HS (Trong đó ${listGioi.length} HS Giỏi)</span>
+          <span class="sol-tag" style="background:var(--gioi);color:#fff">${listTuHoc.length} HS (Trong đó ${listGioi.length} HS Tốt)</span>
         </h4>
-        <p><strong>Đối tượng:</strong> Điểm từ 7.0 trở lên (đặc biệt học sinh đạt loại Giỏi ≥ 8.0).</p>
+        <p><strong>Đối tượng:</strong> Điểm từ 7.0 trở lên (đặc biệt học sinh đạt loại Tốt ≥ 8.0).</p>
         <ul>
           <li><strong>Hình thức:</strong> Tự học nâng cao trên nền tảng số, rèn luyện tư duy vận dụng cao.</li>
           <li><strong>Tài nguyên:</strong> Ngân hàng câu hỏi nâng cao, đề thi phân hóa và tài liệu chuyên sâu.</li>
@@ -2471,7 +2471,7 @@ function renderSolutions() {
               <table>
                 <thead><tr><th>Họ và tên</th><th>Lớp</th><th class="n">Điểm</th><th>Phân loại</th></tr></thead>
                 <tbody>
-                  ${listTuHoc.map(s => `<tr><td><strong>${esc(s.name)}</strong></td><td>${esc(s.cls)}</td><td class="n" style="color:var(--gioi);font-weight:700">${fm(s.score)}</td><td>${s.score >= 8.0 ? 'Loại Giỏi (≥ 8.0)' : 'Loại Khá cao (7.0 - < 8.0)'}</td></tr>`).join('')}
+                  ${listTuHoc.map(s => `<tr><td><strong>${esc(s.name)}</strong></td><td>${esc(s.cls)}</td><td class="n" style="color:var(--gioi);font-weight:700">${fm(s.score)}</td><td>${s.score >= 8.0 ? 'Loại Tốt (≥ 8.0)' : 'Loại Khá cao (7.0 - < 8.0)'}</td></tr>`).join('')}
                 </tbody>
               </table>
             </div>
@@ -2629,7 +2629,7 @@ function openStudent(id) {
       <div style="font-weight:700;margin-bottom:4px">💡 Đề xuất sư phạm:</div>
       <div style="font-size:13px">${sol}</div>
     </div>
-    ${nxt ? `<p class="hint">Khoảng cách đến tầng ${tLabel(nxt[0])}: Cần thêm <strong>+${fm(Math.round((nxt[1] - s.score)*100)/100)}</strong> điểm.</p>` : '<p class="hint">Đang xếp loại Giỏi (tầng cao nhất).</p>'}
+    ${nxt ? `<p class="hint">Khoảng cách đến tầng ${tLabel(nxt[0])}: Cần thêm <strong>+${fm(Math.round((nxt[1] - s.score)*100)/100)}</strong> điểm.</p>` : '<p class="hint">Đang xếp loại Tốt (tầng cao nhất).</p>'}
     <div class="track">
       ${seg.map(g => `<span class="s-${g[2]}" style="width:${(g[1]-g[0])*10}%"></span>`).join('')}
     </div>
@@ -3118,7 +3118,7 @@ $('#pasteAdd').addEventListener('click', () => {
       }
       persistAllData();
     } else {
-      $('#cfgMsg').textContent = '⚠️ Ngưỡng phải giảm dần: Giỏi > Khá > TB (0–10).';
+      $('#cfgMsg').textContent = '⚠️ Ngưỡng phải giảm dần: Tốt > Khá > Đạt (0–10).';
     }
     refresh();
   });
@@ -3243,7 +3243,7 @@ function renderExport() {
                 <th>Sĩ số</th>
                 <th>ĐTB</th>
                 <th>Tỉ lệ Đạt</th>
-                <th>Giỏi / Khá / TB / Yếu</th>
+                <th>Tốt / Khá / Đạt / Chưa đạt</th>
                 <th>Lần nộp / Xuất gần nhất</th>
                 <th>Trạng thái lưu trữ</th>
                 <th>Thao tác</th>
@@ -3395,7 +3395,7 @@ function getProfessionalInsights(stList, sStats, cfg, clList) {
     ins.push(`Lớp có điểm trung bình cao nhất là <strong>${so[0].c}</strong> (ĐTB: ${fm(so[0].st.mean)}), thấp nhất là <strong>${so[so.length-1].c}</strong> (ĐTB: ${fm(so[so.length-1].st.mean)}), độ chênh lệch là <strong>${fm(so[0].st.mean - so[so.length-1].st.mean)}</strong> điểm.`);
     const wk = [...per].sort((a,b) => (b.st.c.yeu/b.st.n) - (a.st.c.yeu/a.st.n))[0];
     if (wk && wk.st.c.yeu > 0) {
-      ins.push(`Lớp <strong>${wk.c}</strong> có tỉ lệ học sinh Yếu cao nhất khối: ${wk.st.c.yeu}/${wk.st.n} HS (${pc(wk.st.c.yeu/wk.st.n)}) — Cần ưu tiên bố trí giáo viên phụ đạo và theo dõi sát.`);
+      ins.push(`Lớp <strong>${wk.c}</strong> có tỉ lệ học sinh Chưa đạt cao nhất khối: ${wk.st.c.yeu}/${wk.st.n} HS (${pc(wk.st.c.yeu/wk.st.n)}) — Cần ưu tiên bố trí giáo viên phụ đạo và theo dõi sát.`);
     }
   }
   const np = stList.filter(s => {
@@ -3403,7 +3403,7 @@ function getProfessionalInsights(stList, sStats, cfg, clList) {
     return t === 'yeu' && (5.0 - s.score) <= 0.5 && (5.0 - s.score) > 0;
   }).length;
   if (np > 0) {
-    ins.push(`Có <strong>${np}</strong> học sinh Yếu sát ngưỡng đạt (thiếu ≤0.5 điểm) — Đây là đối tượng vàng của Lớp VIP nâng hạng để bứt phá đạt chuẩn.`);
+    ins.push(`Có <strong>${np}</strong> học sinh Chưa đạt sát ngưỡng đạt (thiếu ≤0.5 điểm) — Đây là đối tượng vàng của Lớp VIP nâng hạng để bứt phá đạt chuẩn.`);
   }
   const sdDesc = sStats.sd > 1.8 ? 'Độ phân tán điểm (SD) ở mức cao, có sự phân hóa đáng kể giữa các tầng học sinh.' : 'Độ phân tán điểm (SD) ở mức vừa phải, chất lượng học sinh toàn khối tương đối đồng đều.';
   ins.push(`Độ lệch chuẩn SD = <strong>${fm(sStats.sd)}</strong>: ${sdDesc}`);
@@ -3564,14 +3564,14 @@ function buildSubjectReportHTML(sb, forPrint) {
           <td style="font-weight:bold;color:#ea580c;padding-left:8px">3.0 – &lt; 5.0 điểm</td>
           <td style="text-align:center;font-weight:bold;color:#ea580c">${sStats.bins5.from3to5} HS</td>
           <td style="text-align:center">${pc(sStats.bins5.from3to5 / sStats.n)}</td>
-          <td style="color:#ea580c;font-weight:600">🟠 Yếu (Chưa đạt chuẩn tối thiểu)</td>
+          <td style="color:#ea580c;font-weight:600">🟠 Chưa đạt (Cần can thiệp)</td>
           <td>⭐ Lớp VIP bổ trợ & 📚 Phụ đạo 2 buổi/tuần</td>
         </tr>
         <tr>
           <td style="font-weight:bold;color:#d97706;padding-left:8px">5.0 – &lt; 6.5 điểm</td>
           <td style="text-align:center;font-weight:bold;color:#d97706">${sStats.bins5.from5to65} HS</td>
           <td style="text-align:center">${pc(sStats.bins5.from5to65 / sStats.n)}</td>
-          <td style="color:#d97706;font-weight:600">🟡 Trung bình (Đạt chuẩn cơ bản)</td>
+          <td style="color:#d97706;font-weight:600">🟡 Đạt (Đạt chuẩn cơ bản)</td>
           <td>🧭 Tự học có hướng dẫn, luyện tập câu thông hiểu</td>
         </tr>
         <tr>
@@ -3585,7 +3585,7 @@ function buildSubjectReportHTML(sb, forPrint) {
           <td style="font-weight:bold;color:#00904b;padding-left:8px">8.0 – 10.0 điểm</td>
           <td style="text-align:center;font-weight:bold;color:#00904b">${sStats.bins5.from8to10} HS</td>
           <td style="text-align:center">${pc(sStats.bins5.from8to10 / sStats.n)}</td>
-          <td style="color:#00904b;font-weight:600">🟢 Giỏi (Vận dụng cao & xuất sắc)</td>
+          <td style="color:#00904b;font-weight:600">🟢 Tốt (Vận dụng cao & xuất sắc)</td>
           <td>🌱 Tự học nâng cao, nghiên cứu chuyên đề chuyên sâu</td>
         </tr>
       </table>
@@ -3597,10 +3597,10 @@ function buildSubjectReportHTML(sb, forPrint) {
             <div style="font-weight:bold;font-size:9.5pt;color:#004f9e;margin-bottom:6px">Biểu đồ cơ cấu 4 tầng học sinh toàn khối:</div>
             <table style="width:100%;border-collapse:collapse;height:24px;border:1px solid #cbd5e1">
               <tr>
-                ${sStats.c.gioi > 0 ? `<td bgcolor="#00904b" style="width:${Math.round(sStats.c.gioi/sStats.n*100)}%;background-color:#00904b;background:#00904b;color:#ffffff;text-align:center;font-weight:bold;font-size:9pt;height:24px">Giỏi ${Math.round(sStats.c.gioi/sStats.n*100)}%</td>` : ''}
+                ${sStats.c.gioi > 0 ? `<td bgcolor="#00904b" style="width:${Math.round(sStats.c.gioi/sStats.n*100)}%;background-color:#00904b;background:#00904b;color:#ffffff;text-align:center;font-weight:bold;font-size:9pt;height:24px">Tốt ${Math.round(sStats.c.gioi/sStats.n*100)}%</td>` : ''}
                 ${sStats.c.kha > 0 ? `<td bgcolor="#0054a6" style="width:${Math.round(sStats.c.kha/sStats.n*100)}%;background-color:#0054a6;background:#0054a6;color:#ffffff;text-align:center;font-weight:bold;font-size:9pt;height:24px">Khá ${Math.round(sStats.c.kha/sStats.n*100)}%</td>` : ''}
-                ${sStats.c.tb > 0 ? `<td bgcolor="#d97706" style="width:${Math.round(sStats.c.tb/sStats.n*100)}%;background-color:#d97706;background:#d97706;color:#ffffff;text-align:center;font-weight:bold;font-size:9pt;height:24px">TB ${Math.round(sStats.c.tb/sStats.n*100)}%</td>` : ''}
-                ${sStats.c.yeu > 0 ? `<td bgcolor="#dc2626" style="width:${Math.round(sStats.c.yeu/sStats.n*100)}%;background-color:#dc2626;background:#dc2626;color:#ffffff;text-align:center;font-weight:bold;font-size:9pt;height:24px">Yếu ${Math.round(sStats.c.yeu/sStats.n*100)}%</td>` : ''}
+                ${sStats.c.tb > 0 ? `<td bgcolor="#d97706" style="width:${Math.round(sStats.c.tb/sStats.n*100)}%;background-color:#d97706;background:#d97706;color:#ffffff;text-align:center;font-weight:bold;font-size:9pt;height:24px">Đạt ${Math.round(sStats.c.tb/sStats.n*100)}%</td>` : ''}
+                ${sStats.c.yeu > 0 ? `<td bgcolor="#dc2626" style="width:${Math.round(sStats.c.yeu/sStats.n*100)}%;background-color:#dc2626;background:#dc2626;color:#ffffff;text-align:center;font-weight:bold;font-size:9pt;height:24px">Chưa đạt ${Math.round(sStats.c.yeu/sStats.n*100)}%</td>` : ''}
               </tr>
             </table>
           </td>
@@ -3621,10 +3621,10 @@ function buildSubjectReportHTML(sb, forPrint) {
           <th>Độ lệch SD</th>
           <th>Phương sai</th>
           <th>Phân vị Q1–Q3</th>
-          <th>🟢 Giỏi</th>
+          <th>🟢 Tốt</th>
           <th>🔵 Khá</th>
           <th>🟡 TB</th>
-          <th>🔴 Yếu</th>
+          <th>🔴 Chưa đạt</th>
           <th>Tỉ lệ đạt</th>
         </tr>
         ${clList.map(c => {
@@ -3675,7 +3675,7 @@ function buildSubjectReportHTML(sb, forPrint) {
         ${sBins.map((cnt, bIdx) => {
           const bTier = tier((bIdx + 0.5), cfg);
           const barColor = bTier === 'gioi' ? '#00904b' : bTier === 'kha' ? '#0054a6' : bTier === 'tb' ? '#d97706' : '#dc2626';
-          const tierText = bTier === 'gioi' ? '🟢 Giỏi' : bTier === 'kha' ? '🔵 Khá' : bTier === 'tb' ? '🟡 Trung bình' : '🔴 Yếu';
+          const tierText = bTier === 'gioi' ? '🟢 Tốt' : bTier === 'kha' ? '🔵 Khá' : bTier === 'tb' ? '🟡 Đạt' : '🔴 Chưa đạt';
           const barPct = Math.round((cnt / (maxBin || 1)) * 100);
           return `
             <tr style="text-align:center;background:${bIdx === peakBinIdx ? '#fff9e6' : '#ffffff'}">
@@ -3756,10 +3756,10 @@ function buildSubjectReportHTML(sb, forPrint) {
                 </td>
               </tr>
               ${[
-                { k: 'gioi', label: 'Giỏi', c: '#00904b', rg: `≥ ${f1(cfg.gioi)}` },
+                { k: 'gioi', label: 'Tốt', c: '#00904b', rg: `≥ ${f1(cfg.gioi)}` },
                 { k: 'kha', label: 'Khá', c: '#0054a6', rg: `${f1(cfg.kha)}–${f1(cfg.gioi - 0.1)}` },
-                { k: 'tb', label: 'Trung bình', c: '#d97706', rg: `${f1(cfg.tb)}–${f1(cfg.kha - 0.1)}` },
-                { k: 'yeu', label: 'Yếu', c: '#dc2626', rg: `< ${f1(cfg.tb)}` }
+                { k: 'tb', label: 'Đạt', c: '#d97706', rg: `${f1(cfg.tb)}–${f1(cfg.kha - 0.1)}` },
+                { k: 'yeu', label: 'Chưa đạt', c: '#dc2626', rg: `< ${f1(cfg.tb)}` }
               ].map(t => {
                 const cnt = sStats.c[t.k] || 0;
                 const pct = sStats.n ? Math.round((cnt / sStats.n) * 100) : 0;
@@ -3810,10 +3810,10 @@ function buildSubjectReportHTML(sb, forPrint) {
           <td style="text-align:center">≥ 98.0%</td>
           <td style="text-align:center;font-weight:bold">${pc(sStats.pass)}</td>
           <td style="text-align:center;font-weight:bold;color:${sStats.pass >= 0.98 ? '#00904b' : '#c0392b'}">${sStats.pass >= 0.98 ? '+' : ''}${pc(sStats.pass - 0.98)}</td>
-          <td style="text-align:center;font-weight:bold;color:${sStats.pass >= 0.98 ? '#00904b' : '#ea580c'}">${sStats.pass >= 0.98 ? '✓ Đạt chỉ tiêu' : '⚠ Cần kéo giảm HS yếu'}</td>
+          <td style="text-align:center;font-weight:bold;color:${sStats.pass >= 0.98 ? '#00904b' : '#ea580c'}">${sStats.pass >= 0.98 ? '✓ Đạt chỉ tiêu' : '⚠ Cần kéo giảm HS chưa đạt'}</td>
         </tr>
         <tr>
-          <td>Tỉ lệ học sinh Giỏi (≥ 8.0)</td>
+          <td>Tỉ lệ học sinh Tốt (≥ 8.0)</td>
           <td style="text-align:center">≥ 25.0%</td>
           <td style="text-align:center;font-weight:bold">${pc(sStats.high)}</td>
           <td style="text-align:center;font-weight:bold;color:${sStats.high >= 0.25 ? '#00904b' : '#c0392b'}">${sStats.high >= 0.25 ? '+' : ''}${pc(sStats.high - 0.25)}</td>
@@ -3927,7 +3927,7 @@ function buildSubjectReportHTML(sb, forPrint) {
       </table>
 
       ${clList.length > 1 ? `
-      <h4 style="font-size:11pt;color:#0054a6;margin:12px 0 6px">2. Biểu đồ cột phân tầng tỉ lệ 4 nhóm học sinh (Giỏi, Khá, TB, Yếu) theo từng lớp:</h4>
+      <h4 style="font-size:11pt;color:#0054a6;margin:12px 0 6px">2. Biểu đồ cột phân tầng tỉ lệ 4 nhóm học sinh (Tốt, Khá, Đạt, Chưa đạt) theo từng lớp:</h4>
       <table border="1" cellspacing="0" cellpadding="5" style="border-collapse:collapse;width:100%;font-size:9pt;margin-bottom:14px;background:#ffffff">
         <tr style="background:#0054A6;color:#ffffff;font-weight:bold;text-align:center">
           <th style="width:12%">Lớp</th>
@@ -3948,10 +3948,10 @@ function buildSubjectReportHTML(sb, forPrint) {
               <td style="padding:4px 6px">
                 <table style="width:100%;border-collapse:collapse;border:none">
                   <tr>
-                    ${pGioi > 0 ? `<td bgcolor="#00904b" width="${pGioi}%" height="16" style="width:${pGioi}%;background-color:#00904b;background:#00904b;height:16px;color:#fff;font-size:7.5pt;font-weight:bold;border:none;text-align:center" title="Giỏi: ${cs.c.gioi} HS (${pGioi}%)">${pGioi >= 8 ? pGioi + '%' : '&nbsp;'}</td>` : ''}
+                    ${pGioi > 0 ? `<td bgcolor="#00904b" width="${pGioi}%" height="16" style="width:${pGioi}%;background-color:#00904b;background:#00904b;height:16px;color:#fff;font-size:7.5pt;font-weight:bold;border:none;text-align:center" title="Tốt: ${cs.c.gioi} HS (${pGioi}%)">${pGioi >= 8 ? pGioi + '%' : '&nbsp;'}</td>` : ''}
                     ${pKha > 0 ? `<td bgcolor="#0054a6" width="${pKha}%" height="16" style="width:${pKha}%;background-color:#0054a6;background:#0054a6;height:16px;color:#fff;font-size:7.5pt;font-weight:bold;border:none;text-align:center" title="Khá: ${cs.c.kha} HS (${pKha}%)">${pKha >= 8 ? pKha + '%' : '&nbsp;'}</td>` : ''}
                     ${pTb > 0 ? `<td bgcolor="#d97706" width="${pTb}%" height="16" style="width:${pTb}%;background-color:#d97706;background:#d97706;height:16px;color:#fff;font-size:7.5pt;font-weight:bold;border:none;text-align:center" title="TB: ${cs.c.tb} HS (${pTb}%)">${pTb >= 8 ? pTb + '%' : '&nbsp;'}</td>` : ''}
-                    ${pYeu > 0 ? `<td bgcolor="#dc2626" width="${pYeu}%" height="16" style="width:${pYeu}%;background-color:#dc2626;background:#dc2626;height:16px;color:#fff;font-size:7.5pt;font-weight:bold;border:none;text-align:center" title="Yếu: ${cs.c.yeu} HS (${pYeu}%)">${pYeu >= 8 ? pYeu + '%' : '&nbsp;'}</td>` : ''}
+                    ${pYeu > 0 ? `<td bgcolor="#dc2626" width="${pYeu}%" height="16" style="width:${pYeu}%;background-color:#dc2626;background:#dc2626;height:16px;color:#fff;font-size:7.5pt;font-weight:bold;border:none;text-align:center" title="Chưa đạt: ${cs.c.yeu} HS (${pYeu}%)">${pYeu >= 8 ? pYeu + '%' : '&nbsp;'}</td>` : ''}
                   </tr>
                 </table>
               </td>
@@ -3962,10 +3962,10 @@ function buildSubjectReportHTML(sb, forPrint) {
         <tr>
           <td colspan="4" style="background:#f8fafc;padding:6px 10px;font-size:8.5pt;text-align:center">
             <strong>Chú giải màu sắc:</strong> 
-            <span style="color:#00904b;font-weight:bold">■ Giỏi (≥${f1(cfg.gioi)})</span> &nbsp;|&nbsp; 
+            <span style="color:#00904b;font-weight:bold">■ Tốt (≥${f1(cfg.gioi)})</span> &nbsp;|&nbsp; 
             <span style="color:#0054a6;font-weight:bold">■ Khá (${f1(cfg.kha)}–${f1(cfg.gioi - 0.1)})</span> &nbsp;|&nbsp; 
-            <span style="color:#d97706;font-weight:bold">■ Trung bình (${f1(cfg.tb)}–${f1(cfg.kha - 0.1)})</span> &nbsp;|&nbsp; 
-            <span style="color:#dc2626;font-weight:bold">■ Yếu (&lt;${f1(cfg.tb)})</span>
+            <span style="color:#d97706;font-weight:bold">■ Đạt (${f1(cfg.tb)}–${f1(cfg.kha - 0.1)})</span> &nbsp;|&nbsp; 
+            <span style="color:#dc2626;font-weight:bold">■ Chưa đạt (&lt;${f1(cfg.tb)})</span>
           </td>
         </tr>
       </table>` : ''}
@@ -4019,10 +4019,10 @@ function buildFullReportHTML(targetSubject, isAll, forPrint) {
           <th>Điểm TB</th>
           <th>Cao nhất</th>
           <th>Thấp nhất</th>
-          <th>Giỏi (≥8.0)</th>
+          <th>Tốt (≥8.0)</th>
           <th>Khá (6.5–7.9)</th>
-          <th>TB (5.0–6.4)</th>
-          <th>Yếu (<5.0)</th>
+          <th>Đạt (5.0–6.4)</th>
+          <th>Chưa đạt (<5.0)</th>
           <th>Tỉ lệ Đạt (≥5.0)</th>
         </tr>
         ${subjectsToExport.map((sb, idx) => {
@@ -4296,35 +4296,35 @@ window.exportExcel = function() {
       [3, 'Điểm trung bình cộng', 'x̄ (Mean)', +sStats.mean.toFixed(2), 'Điểm', sStats.mean >= 7.0 ? 'Đạt mục tiêu chất lượng nhà trường giao (≥ 7.0)' : 'Cần tăng cường hỗ trợ để đạt mục tiêu'],
       [4, 'Trung vị', 'Med / Q2', +sStats.med.toFixed(2), 'Điểm', 'Độ lệch so với ĐTB: ' + Math.abs(sStats.mean - sStats.med).toFixed(2) + ' điểm'],
       [5, 'Điểm cao nhất', 'Max', sStats.max, 'Điểm', 'Thủ khoa bộ môn khối 12'],
-      [6, 'Điểm thấp nhất', 'Min', sStats.min, 'Điểm', 'Cần can thiệp khẩn cấp nhóm yếu kém'],
+      [6, 'Điểm thấp nhất', 'Min', sStats.min, 'Điểm', 'Cần can thiệp khẩn cấp nhóm chưa đạt'],
       [7, 'Độ lệch chuẩn', 'SD (s)', +sStats.sd.toFixed(2), 'Điểm', sStats.sd < 1.4 ? 'Độ phân tán thấp, chất lượng đồng đều' : 'Độ phân tán cao, cần phân hóa sư phạm'],
       [8, 'Phương sai', 'Var (s²)', +sStats.variance.toFixed(2), 'Điểm²', 'Đo lường độ biến thiên mức độ phân tán'],
       [9, 'Tứ phân vị thứ nhất (25%)', 'Q1', +sStats.q1.toFixed(2), 'Điểm', '25% học sinh có điểm dưới ngưỡng này'],
       [10, 'Tứ phân vị thứ ba (75%)', 'Q3', +sStats.q3.toFixed(2), 'Điểm', '25% học sinh đạt mức điểm cao từ ngưỡng này trở lên'],
       [11, 'Khoảng biến thiên tứ phân vị', 'IQR = Q3 - Q1', +sStats.iqr.toFixed(2), 'Điểm', 'Độ trải giữa của 50% học sinh trung tâm'],
-      [12, 'Tỉ lệ đạt yêu cầu', 'Pass (≥ 5.0)', pc(sStats.pass), '%', sStats.pass >= 0.98 ? 'Đạt chuẩn chất lượng nhà trường (≥ 98%)' : 'Cần kéo giảm học sinh yếu'],
-      [13, 'Tỉ lệ điểm cao', 'High (≥ 8.0)', pc(sStats.high), '%', sStats.high >= 0.25 ? 'Đạt mục tiêu bồi dưỡng mũi nhọn (≥ 25%)' : 'Cần bồi dưỡng thêm học sinh khá giỏi'],
+      [12, 'Tỉ lệ đạt yêu cầu', 'Pass (≥ 5.0)', pc(sStats.pass), '%', sStats.pass >= 0.98 ? 'Đạt chuẩn chất lượng nhà trường (≥ 98%)' : 'Cần kéo giảm học sinh chưa đạt'],
+      [13, 'Tỉ lệ điểm cao', 'High (≥ 8.0)', pc(sStats.high), '%', sStats.high >= 0.25 ? 'Đạt mục tiêu bồi dưỡng mũi nhọn (≥ 25%)' : 'Cần bồi dưỡng thêm học sinh khá tốt'],
       [],
       ['II. CƠ CẤU 4 TẦNG HỌC SINH'],
       ['Phân tầng', 'Ngưỡng điểm', 'Số lượng HS', 'Tỉ lệ (%)', 'Mục tiêu sư phạm'],
-      ['🟢 Giỏi', `≥ ${f1(cfg.gioi)}`, sStats.c.gioi, pc(sStats.c.gioi / sStats.n), 'Bồi dưỡng tự học nâng cao & rèn luyện câu hỏi VDC'],
-      ['🔵 Khá', `${f1(cfg.kha)} - ${f1(cfg.gioi - 0.1)}`, sStats.c.kha, pc(sStats.c.kha / sStats.n), 'Tự học có hướng dẫn, vươn lên nhóm Giỏi'],
-      ['🟡 Trung bình', `${f1(cfg.tb)} - ${f1(cfg.kha - 0.1)}`, sStats.c.tb, pc(sStats.c.tb / sStats.n), 'Củng cố thông hiểu, hoàn thiện bài tập rèn luyện'],
-      ['🔴 Yếu', `< ${f1(cfg.tb)}`, sStats.c.yeu, pc(sStats.c.yeu / sStats.n), 'Can thiệp bắt buộc: Kèm 1-1, Lớp VIP, Phụ đạo'],
+      ['🟢 Tốt', `≥ ${f1(cfg.gioi)}`, sStats.c.gioi, pc(sStats.c.gioi / sStats.n), 'Bồi dưỡng tự học nâng cao & rèn luyện câu hỏi VDC'],
+      ['🔵 Khá', `${f1(cfg.kha)} - ${f1(cfg.gioi - 0.1)}`, sStats.c.kha, pc(sStats.c.kha / sStats.n), 'Tự học có hướng dẫn, vươn lên nhóm Tốt'],
+      ['🟡 Đạt', `${f1(cfg.tb)} - ${f1(cfg.kha - 0.1)}`, sStats.c.tb, pc(sStats.c.tb / sStats.n), 'Củng cố thông hiểu, hoàn thiện bài tập rèn luyện'],
+      ['🔴 Chưa đạt', `< ${f1(cfg.tb)}`, sStats.c.yeu, pc(sStats.c.yeu / sStats.n), 'Can thiệp bắt buộc: Kèm 1-1, Lớp VIP, Phụ đạo'],
       [],
       ['III. PHÂN BỐ 5 KHOẢNG ĐIỂM CHUẨN GIÁO DỤC'],
       ['Phân nhóm chuẩn GD', 'Khoảng điểm', 'Số lượng HS', 'Tỉ lệ (%)', 'Đánh giá & Giải pháp'],
-      ['Kém / Rất yếu', '< 3.0 điểm', sStats.bins5.under3, pc(sStats.bins5.under3 / sStats.n), 'Mất gốc nghiêm trọng (Kèm 1-1 khẩn cấp)'],
-      ['Yếu', '3.0 – < 5.0 điểm', sStats.bins5.from3to5, pc(sStats.bins5.from3to5 / sStats.n), 'Chưa đạt chuẩn (Lớp VIP & Phụ đạo)'],
-      ['Trung bình', '5.0 – < 6.5 điểm', sStats.bins5.from5to65, pc(sStats.bins5.from5to65 / sStats.n), 'Đạt chuẩn cơ bản'],
+      ['Chưa đạt (Rất thấp)', '< 3.0 điểm', sStats.bins5.under3, pc(sStats.bins5.under3 / sStats.n), 'Mất gốc nghiêm trọng (Kèm 1-1 khẩn cấp)'],
+      ['Chưa đạt', '3.0 – < 5.0 điểm', sStats.bins5.from3to5, pc(sStats.bins5.from3to5 / sStats.n), 'Chưa đạt chuẩn (Lớp VIP & Phụ đạo)'],
+      ['Đạt', '5.0 – < 6.5 điểm', sStats.bins5.from5to65, pc(sStats.bins5.from5to65 / sStats.n), 'Đạt chuẩn cơ bản'],
       ['Khá', '6.5 – < 8.0 điểm', sStats.bins5.from65to8, pc(sStats.bins5.from65to8 / sStats.n), 'Khá tốt (Tự học có hướng dẫn)'],
-      ['Giỏi / Xuất sắc', '8.0 – 10.0 điểm', sStats.bins5.from8to10, pc(sStats.bins5.from8to10 / sStats.n), 'Xuất sắc (Tự học nâng cao)'],
+      ['Tốt / Xuất sắc', '8.0 – 10.0 điểm', sStats.bins5.from8to10, pc(sStats.bins5.from8to10 / sStats.n), 'Xuất sắc (Tự học nâng cao)'],
       [],
       ['IV. DỰ BÁO XU HƯỚNG 3 KỊCH BẢN KỲ TIẾP THEO (' + fc.nextExam.short + ')'],
       ['Kịch bản dự báo', 'ĐTB dự kiến', 'Tỉ lệ Đạt dự kiến', 'Độ lệch ĐTB so hiện tại', 'Điều kiện bảo đảm'],
-      ['🚀 Kịch bản Tích cực (Đột phá)', +fc.scenarios.optimistic.predictedMean.toFixed(2), pc(fc.scenarios.optimistic.predictedPass), `+${(fc.scenarios.optimistic.predictedMean - sStats.mean).toFixed(2)}`, 'Thực hiện quyết liệt 3 giải pháp can thiệp; 65% nhóm yếu bứt phá'],
+      ['🚀 Kịch bản Tích cực (Đột phá)', +fc.scenarios.optimistic.predictedMean.toFixed(2), pc(fc.scenarios.optimistic.predictedPass), `+${(fc.scenarios.optimistic.predictedMean - sStats.mean).toFixed(2)}`, 'Thực hiện quyết liệt 3 giải pháp can thiệp; 65% nhóm chưa đạt bứt phá'],
       ['⚖️ Kịch bản Cơ sở (Xu thế tự nhiên)', +fc.scenarios.baseline.predictedMean.toFixed(2), pc(fc.scenarios.baseline.predictedPass), `+${(fc.scenarios.baseline.predictedMean - sStats.mean).toFixed(2)}`, 'Tiếp tục duy trì tiến độ giảng dạy và kiểm tra thường xuyên'],
-      ['⚠️ Kịch bản Bất lợi (Thận trọng)', +fc.scenarios.conservative.predictedMean.toFixed(2), pc(fc.scenarios.conservative.predictedPass), `${(fc.scenarios.conservative.predictedMean - sStats.mean).toFixed(2)}`, 'Thiếu đôn đốc học sinh yếu; kiến thức khó gia tăng'],
+      ['⚠️ Kịch bản Bất lợi (Thận trọng)', +fc.scenarios.conservative.predictedMean.toFixed(2), pc(fc.scenarios.conservative.predictedPass), `${(fc.scenarios.conservative.predictedMean - sStats.mean).toFixed(2)}`, 'Thiếu đôn đốc học sinh chưa đạt; kiến thức khó gia tăng'],
       [],
       ['V. TỔNG HỢP CẢNH BÁO SỚM HỌC SINH NGUY CƠ (EWS - ' + fc.warningList.length + ' HỌC SINH)'],
       ['Mức độ cảnh báo', 'Khoảng điểm', 'Số lượng HS', 'Tỉ lệ toàn khối', 'Mô hình can thiệp bắt buộc'],
@@ -4364,10 +4364,10 @@ window.exportExcel = function() {
       const t = tier(s.score, cfg);
       let gdBand = '';
       if (s.score < 3.0) gdBand = '< 3.0 (Kém)';
-      else if (s.score < 5.0) gdBand = '3.0 - < 5.0 (Yếu)';
-      else if (s.score < 6.5) gdBand = '5.0 - < 6.5 (Trung bình)';
+      else if (s.score < 5.0) gdBand = '3.0 - < 5.0 (Chưa đạt)';
+      else if (s.score < 6.5) gdBand = '5.0 - < 6.5 (Đạt)';
       else if (s.score < 8.0) gdBand = '6.5 - < 8.0 (Khá)';
-      else gdBand = '8.0 - 10.0 (Giỏi)';
+      else gdBand = '8.0 - 10.0 (Tốt)';
 
       const target = t === 'yeu' ? 5.0 : t === 'tb' ? 6.5 : 8.0;
       const diff = Math.round((target - s.score)*100)/100;
@@ -4391,7 +4391,7 @@ window.exportExcel = function() {
       ['BIỂU MẪU BM03: BẢNG THỐNG KÊ KẾT QUẢ ĐO LƯỜNG THEO TỪNG LỚP VÀ TOÀN KHỐI'],
       ['Trường THPT FPT Cần Thơ - Môn:', currentSubject, 'Kỳ kiểm tra:', cfg.exam],
       [],
-      ['STT', 'Lớp học', 'Sĩ số', 'Điểm TB (Mean)', 'Trung vị (Med/Q2)', 'Điểm Max', 'Điểm Min', 'Độ lệch chuẩn (SD)', 'Phương sai (Var)', 'Tứ phân vị Q1', 'Tứ phân vị Q3', 'Khoảng biến thiên IQR', 'Giỏi (≥8)', 'Khá (6.5-7.9)', 'TB (5-6.4)', 'Yếu (<5)', 'Tỉ lệ Đạt (≥5.0)', 'Tỉ lệ Giỏi (≥8.0)', 'So với ĐTB Khối']
+      ['STT', 'Lớp học', 'Sĩ số', 'Điểm TB (Mean)', 'Trung vị (Med/Q2)', 'Điểm Max', 'Điểm Min', 'Độ lệch chuẩn (SD)', 'Phương sai (Var)', 'Tứ phân vị Q1', 'Tứ phân vị Q3', 'Khoảng biến thiên IQR', 'Tốt (≥8)', 'Khá (6.5-7.9)', 'Đạt (5-6.4)', 'Chưa đạt (<5)', 'Tỉ lệ Đạt (≥5.0)', 'Tỉ lệ Tốt (≥8.0)', 'So với ĐTB Khối']
     ];
     cl.forEach((c, i) => {
       const cs = stats(st.filter(s => s.cls === c), cfg);
@@ -4431,10 +4431,10 @@ window.exportExcel = function() {
       ['PHẦN 2: PHÂN BỐ THEO 5 KHOẢNG ĐIỂM CHUẨN GIÁO DỤC'],
       ['STT', 'Khoảng điểm chuẩn GD', 'Số lượng HS', 'Tỉ lệ (%)', 'Xếp loại chất lượng', 'Định hướng giải pháp sư phạm'],
       [1, 'Dưới 3.0 điểm (Kém)', sStats.bins5.under3, pc(sStats.bins5.under3 / sStats.n), 'Mất gốc nghiêm trọng', 'Can thiệp trực tiếp 1-1, đôi bạn cùng tiến'],
-      [2, 'Từ 3.0 đến dưới 5.0 (Yếu)', sStats.bins5.from3to5, pc(sStats.bins5.from3to5 / sStats.n), 'Chưa đạt chuẩn', 'Lớp VIP và phụ đạo nâng chuẩn lên ≥ 5.0'],
-      [3, 'Từ 5.0 đến dưới 6.5 (Trung bình)', sStats.bins5.from5to65, pc(sStats.bins5.from5to65 / sStats.n), 'Đạt chuẩn cơ bản', 'Củng cố thông hiểu, hoàn thiện bài tập rèn luyện'],
-      [4, 'Từ 6.5 đến dưới 8.0 (Khá)', sStats.bins5.from65to8, pc(sStats.bins5.from65to8 / sStats.n), 'Khá tốt', 'Tự học có hướng dẫn, vươn lên nhóm Giỏi'],
-      [5, 'Từ 8.0 đến 10.0 (Giỏi/Xuất sắc)', sStats.bins5.from8to10, pc(sStats.bins5.from8to10 / sStats.n), 'Chất lượng cao', 'Tự học nâng cao, tiếp cận câu hỏi VDC']
+      [2, 'Từ 3.0 đến dưới 5.0 (Chưa đạt)', sStats.bins5.from3to5, pc(sStats.bins5.from3to5 / sStats.n), 'Chưa đạt chuẩn', 'Lớp VIP và phụ đạo nâng chuẩn lên ≥ 5.0'],
+      [3, 'Từ 5.0 đến dưới 6.5 (Đạt)', sStats.bins5.from5to65, pc(sStats.bins5.from5to65 / sStats.n), 'Đạt chuẩn cơ bản', 'Củng cố thông hiểu, hoàn thiện bài tập rèn luyện'],
+      [4, 'Từ 6.5 đến dưới 8.0 (Khá)', sStats.bins5.from65to8, pc(sStats.bins5.from65to8 / sStats.n), 'Khá tốt', 'Tự học có hướng dẫn, vươn lên nhóm Tốt'],
+      [5, 'Từ 8.0 đến 10.0 (Tốt/Xuất sắc)', sStats.bins5.from8to10, pc(sStats.bins5.from8to10 / sStats.n), 'Chất lượng cao', 'Tự học nâng cao, tiếp cận câu hỏi VDC']
     );
 
     // 6. Sheet BM05_PhanTichCauHoi
@@ -4447,7 +4447,7 @@ window.exportExcel = function() {
       ['1. Nhận biết', '35%', '18 câu', 'p = 0.84 (84% đúng)', 'D = 0.28', 'Đạt chuẩn kiểm tra kiến thức cốt lõi'],
       ['2. Thông hiểu', '30%', '15 câu', 'p = 0.69 (69% đúng)', 'D = 0.36', 'Phân hóa tốt, hiểu bản chất định lý/khái niệm'],
       ['3. Vận dụng', '25%', '12 câu', 'p = 0.49 (49% đúng)', 'D = 0.44', 'Độ phân biệt cao, phân loại học sinh Khá'],
-      ['4. Vận dụng cao (VDC)', '10%', '5 câu', 'p = 0.26 (26% đúng)', 'D = 0.48', 'Phân hóa mạnh mẽ nhóm học sinh Giỏi & Xuất sắc'],
+      ['4. Vận dụng cao (VDC)', '10%', '5 câu', 'p = 0.26 (26% đúng)', 'D = 0.48', 'Phân hóa mạnh mẽ nhóm học sinh Tốt & Xuất sắc'],
       [],
       ['PHẦN 2: BẢNG PHÂN TÍCH CHI TIẾT 50 CÂU HỎI THỰC NGHIỆM'],
       ['Câu số', 'Chủ đề kiến thức', 'Mức độ nhận thức', 'Đáp án chuẩn', 'Tỉ lệ đúng (p)', 'Hệ số phân biệt (D)', 'Đánh giá độ khó', 'Khuyến nghị ngân hàng câu hỏi']
@@ -4464,7 +4464,7 @@ window.exportExcel = function() {
       ['Trường THPT FPT Cần Thơ - Môn:', currentSubject, 'Kỳ kiểm tra:', cfg.exam],
       [],
       ['PHẦN 1: XẾP HẠNG LIÊN LỚP TOÀN KHỐI THEO ĐIỂM TRUNG BÌNH'],
-      ['Thứ hạng', 'Lớp', 'Sĩ số', 'Điểm TB', 'Chênh lệch so với ĐTB khối', 'Tỉ lệ Đạt (≥5.0)', 'Tỉ lệ Giỏi (≥8.0)', 'Đánh giá thi đua']
+      ['Thứ hạng', 'Lớp', 'Sĩ số', 'Điểm TB', 'Chênh lệch so với ĐTB khối', 'Tỉ lệ Đạt (≥5.0)', 'Tỉ lệ Tốt (≥8.0)', 'Đánh giá thi đua']
     ];
     const clSorted = [...cl].sort((a,b) => {
       const sa = stats(st.filter(s => s.cls === a), cfg).mean;
@@ -4482,7 +4482,7 @@ window.exportExcel = function() {
     sheetBM06.push(
       [],
       ['PHẦN 2: SO SÁNH TIẾN TRÌNH 5 KỲ KIỂM TRA TRONG NĂM HỌC (NH 2026 - 2027)'],
-      ['Kỳ kiểm tra', 'Tên đầy đủ', 'Điểm trung bình (ĐTB)', 'Tỉ lệ Đạt (≥5.0)', 'Tỉ lệ Giỏi (≥8.0)', 'Độ biến động ĐTB', 'Trạng thái kỳ thi']
+      ['Kỳ kiểm tra', 'Tên đầy đủ', 'Điểm trung bình (ĐTB)', 'Tỉ lệ Đạt (≥5.0)', 'Tỉ lệ Tốt (≥8.0)', 'Độ biến động ĐTB', 'Trạng thái kỳ thi']
     );
     const examsHistory = [
       { id: 'GK1', name: 'Giữa Kỳ 1', mean: 6.84, pass: 0.88, high: 0.22, status: 'Đã hoàn thành' },
@@ -4507,8 +4507,8 @@ window.exportExcel = function() {
       ['PHẦN 3: ĐỐI CHIẾU MỤC TIÊU CHẤT LƯỢNG NHÀ TRƯỜNG GIAO'],
       ['Chỉ tiêu chất lượng', 'Mục tiêu Nhà trường', 'Kết quả Thực tế', 'Mức độ chênh lệch', 'Đánh giá hoàn thành'],
       ['Điểm trung bình (ĐTB)', '≥ 7.0 điểm', +sStats.mean.toFixed(2) + ' điểm', (sStats.mean >= 7.0 ? '+' : '') + (sStats.mean - 7.0).toFixed(2), sStats.mean >= 7.0 ? 'ĐẠT CHỈ TIÊU' : 'CẦN PHẤN ĐẤU THÊM'],
-      ['Tỉ lệ đạt yêu cầu (≥ 5.0)', '≥ 98.0%', pc(sStats.pass), (sStats.pass >= 0.98 ? '+' : '') + pc(sStats.pass - 0.98), sStats.pass >= 0.98 ? 'ĐẠT CHỈ TIÊU' : 'CẦN KÉO GIẢM HS YẾU'],
-      ['Tỉ lệ học sinh Giỏi (≥ 8.0)', '≥ 25.0%', pc(sStats.high), (sStats.high >= 0.25 ? '+' : '') + pc(sStats.high - 0.25), sStats.high >= 0.25 ? 'VƯỢT CHỈ TIÊU' : 'TIẾP TỤC BỒI DƯỠNG']
+      ['Tỉ lệ đạt yêu cầu (≥ 5.0)', '≥ 98.0%', pc(sStats.pass), (sStats.pass >= 0.98 ? '+' : '') + pc(sStats.pass - 0.98), sStats.pass >= 0.98 ? 'ĐẠT CHỈ TIÊU' : 'CẦN KÉO GIẢM HS CHƯA ĐẠT'],
+      ['Tỉ lệ học sinh Tốt (≥ 8.0)', '≥ 25.0%', pc(sStats.high), (sStats.high >= 0.25 ? '+' : '') + pc(sStats.high - 0.25), sStats.high >= 0.25 ? 'VƯỢT CHỈ TIÊU' : 'TIẾP TỤC BỒI DƯỠNG']
     );
 
     // 8. Sheet BM07_XuHuongDuBao
@@ -4517,8 +4517,8 @@ window.exportExcel = function() {
       ['Trường THPT FPT Cần Thơ - Môn:', currentSubject, 'Kỳ kiểm tra:', cfg.exam],
       [],
       ['PHẦN 1: MÔ HÌNH DỰ BÁO 3 KỊCH BẢN CHO KỲ KIỂM TRA TIẾP THEO (' + fc.nextExam.short + ')'],
-      ['Kịch bản', 'ĐTB dự kiến', 'Tỉ lệ Đạt dự kiến', 'Tỉ lệ Giỏi dự kiến', 'Điều kiện và Hành động đảm bảo'],
-      ['🚀 Kịch bản Tích cực (Đột phá)', +fc.scenarios.optimistic.predictedMean.toFixed(2), pc(fc.scenarios.optimistic.predictedPass), pc(fc.scenarios.optimistic.predictedHigh), 'Triển khai đồng bộ 3 mô hình can thiệp; 65% học sinh yếu bứt phá vượt chuẩn'],
+      ['Kịch bản', 'ĐTB dự kiến', 'Tỉ lệ Đạt dự kiến', 'Tỉ lệ Tốt dự kiến', 'Điều kiện và Hành động đảm bảo'],
+      ['🚀 Kịch bản Tích cực (Đột phá)', +fc.scenarios.optimistic.predictedMean.toFixed(2), pc(fc.scenarios.optimistic.predictedPass), pc(fc.scenarios.optimistic.predictedHigh), 'Triển khai đồng bộ 3 mô hình can thiệp; 65% học sinh chưa đạt bứt phá vượt chuẩn'],
       ['⚖️ Kịch bản Cơ sở (Xu thế tự nhiên)', +fc.scenarios.baseline.predictedMean.toFixed(2), pc(fc.scenarios.baseline.predictedPass), pc(fc.scenarios.baseline.predictedHigh), 'Giữ vững tiến độ giảng dạy và kiểm tra; phát triển ổn định theo quán tính học tập'],
       ['⚠️ Kịch bản Bất lợi (Thận trọng)', +fc.scenarios.conservative.predictedMean.toFixed(2), pc(fc.scenarios.conservative.predictedPass), pc(fc.scenarios.conservative.predictedHigh), 'Thiếu đôn đốc nhóm hổng kiến thức căn bản, số HS trượt chuẩn có nguy cơ tăng'],
       [],
@@ -4542,8 +4542,8 @@ window.exportExcel = function() {
       [1, 'Học sinh mất gốc căn bản', `${listKem11.length} HS có điểm < 3.0 (${pc(listKem11.length/sStats.n)})`, 'Kèm cặp 1-1 (Đôi bạn cùng tiến + GV kèm riêng 1 buổi/tuần)', 'Nhóm < 3.0 điểm', 'GV bộ môn & GVCN', 'Tuần 1 - Tuần 8', '100% đạt ≥ 4.0 ở kỳ tới'],
       [2, 'Học sinh hổng kiến thức trọng tâm', `${listVIP.length} HS có điểm 3.0 – < 4.0 (${pc(listVIP.length/sStats.n)})`, 'Thành lập Lớp VIP bổ trợ kiến thức nhận biết - thông hiểu', 'Nhóm 3.0 – < 4.0', 'Tổ bộ môn phân công', 'Tuần 2 - Tuần 10', '85% vươn lên nhóm Đạt'],
       [3, 'Học sinh thiếu điểm đạt chuẩn', `${listPhuDao.length} HS có điểm 4.0 – < 5.0 (${pc(listPhuDao.length/sStats.n)})`, 'Phụ đạo tập trung 2 buổi/tuần chiều T3-T5, rèn kỹ năng giải đề', 'Nhóm 4.0 – < 5.0', 'Giáo viên bộ môn', 'Tuần 2 - Tuần 12', '100% vượt ngưỡng 5.0'],
-      [4, 'Học sinh trung bình cần bứt phá', `${listTuHocHuongDan.length} HS có điểm 5.0 – < 7.0`, 'Cung cấp phiếu tự học có hướng dẫn phương pháp giải', 'Nhóm 5.0 – < 7.0', 'GV bộ môn', 'Suốt học kỳ', '50% nâng lên mức Khá (≥6.5)'],
-      [5, 'Phát triển mũi nhọn xuất sắc', `${listTuHoc.length} HS có điểm ≥ 7.0 (trong đó ${listGioi.length} HS Giỏi)`, 'Tự học nâng cao, giao chuyên đề VDC và hướng dẫn nghiên cứu khoa học', 'Nhóm ≥ 7.0 điểm', 'GV cốt cán & Tổ trưởng', 'Suốt học kỳ', '100% giữ vững và nâng ĐTB'],
+      [4, 'Học sinh mức Đạt cần bứt phá', `${listTuHocHuongDan.length} HS có điểm 5.0 – < 7.0`, 'Cung cấp phiếu tự học có hướng dẫn phương pháp giải', 'Nhóm 5.0 – < 7.0', 'GV bộ môn', 'Suốt học kỳ', '50% nâng lên mức Khá (≥6.5)'],
+      [5, 'Phát triển mũi nhọn xuất sắc', `${listTuHoc.length} HS có điểm ≥ 7.0 (trong đó ${listGioi.length} HS Tốt)`, 'Tự học nâng cao, giao chuyên đề VDC và hướng dẫn nghiên cứu khoa học', 'Nhóm ≥ 7.0 điểm', 'GV cốt cán & Tổ trưởng', 'Suốt học kỳ', '100% giữ vững và nâng ĐTB'],
       [],
       ['PHẦN 2: HỆ THỐNG KIẾN NGHỊ ĐỀ XUẤT 3 CẤP'],
       ['Cấp kiến nghị', 'Cơ quan / Đơn vị tiếp nhận', 'Nội dung kiến nghị cụ thể', 'Kỳ vọng kết quả mang lại'],
@@ -4633,7 +4633,7 @@ window.exportAllExcel = function() {
       ['Tổ trưởng:', 'Thầy Thạch Thanh Tâm', 'Người xuất báo cáo:', currentUser ? currentUser.fullName : ''],
       ['Ngày xuất báo cáo:', new Date().toLocaleDateString('vi-VN')],
       [],
-      ['STT', 'Bộ môn', 'Sĩ số', 'Số lớp', 'Điểm TB', 'Trung vị', 'Cao nhất', 'Thấp nhất', 'Độ lệch SD', 'Phương sai (Var)', 'Tứ phân vị Q1', 'Tứ phân vị Q3', 'IQR', 'Giỏi (SL)', 'Giỏi (%)', 'Khá (SL)', 'Khá (%)', 'TB (SL)', 'TB (%)', 'Yếu (SL)', 'Yếu (%)', 'Tỉ lệ Đạt (%)', 'Tỉ lệ Giỏi (≥8.0) (%)']
+      ['STT', 'Bộ môn', 'Sĩ số', 'Số lớp', 'Điểm TB', 'Trung vị', 'Cao nhất', 'Thấp nhất', 'Độ lệch SD', 'Phương sai (Var)', 'Tứ phân vị Q1', 'Tứ phân vị Q3', 'IQR', 'Tốt (SL)', 'Tốt (%)', 'Khá (SL)', 'Khá (%)', 'Đạt (SL)', 'Đạt (%)', 'Chưa đạt (SL)', 'Chưa đạt (%)', 'Tỉ lệ Đạt (%)', 'Tỉ lệ Tốt (≥8.0) (%)']
     ];
 
     subjects.forEach((sb, idx) => {
@@ -4690,7 +4690,7 @@ window.exportAllExcel = function() {
         const data = [
           [`BÁO CÁO CHI TIẾT BỘ MÔN: ${sb.toUpperCase()} (TỔ KHTN - TRƯỜNG THPT FPT CẦN THƠ)`],
           ['Kỳ kiểm tra:', cfg.exam, 'Sĩ số:', sStats.n, 'Điểm TB:', +sStats.mean.toFixed(2), 'Tỉ lệ đạt:', pc(sStats.pass)],
-          ['Giỏi:', sStats.c.gioi, 'Khá:', sStats.c.kha, 'Trung bình:', sStats.c.tb, 'Yếu:', sStats.c.yeu],
+          ['Tốt:', sStats.c.gioi, 'Khá:', sStats.c.kha, 'Đạt:', sStats.c.tb, 'Chưa đạt:', sStats.c.yeu],
           [],
           ['DANH SÁCH TOÀN BỘ HỌC SINH MÔN ' + sb.toUpperCase() + ` (TỔNG SỐ: ${sData.students.length} HỌC SINH)`],
           ['STT', 'Họ và tên', 'Lớp', 'Điểm', 'Xếp loại', 'Cận tầng', 'Giải pháp can thiệp / Bồi dưỡng']
@@ -4870,7 +4870,7 @@ window.exportSpecialGroupExcel = function(groupType) {
       const data = [
         [`DANH SÁCH HỌC SINH TỰ HỌC CÓ HƯỚNG DẪN (ĐIỂM TỪ 5.0 ĐẾN DƯỚI 7.0)`],
         [`Trường THPT FPT Cần Thơ - Tổ Khoa Học Tự Nhiên - Môn: ${currentSubject}`],
-        [`Kỳ thi: ${cfg.exam} · Tiêu chí: Điểm từ 5.0 đến dưới 7.0 (Nhóm Trung bình - Khá)`],
+        [`Kỳ thi: ${cfg.exam} · Tiêu chí: Điểm từ 5.0 đến dưới 7.0 (Nhóm Đạt - Khá)`],
         [`Tổng số học sinh: ${list.length} em`],
         [],
         ['STT', 'Họ và tên', 'Lớp', 'Điểm số', 'Mục tiêu', 'Định hướng tự học', 'Tài liệu khuyến nghị']
@@ -4902,7 +4902,7 @@ window.exportSpecialGroupExcel = function(groupType) {
       const data = [
         [`DANH SÁCH HỌC SINH TỰ HỌC NÂNG CAO (ĐIỂM TỪ 7.0 TRỞ LÊN)`],
         [`Trường THPT FPT Cần Thơ - Tổ Khoa Học Tự Nhiên - Môn: ${currentSubject}`],
-        [`Kỳ thi: ${cfg.exam} · Tiêu chí: Điểm từ 7.0 trở lên (Đặc biệt học sinh Giỏi ≥8.0)`],
+        [`Kỳ thi: ${cfg.exam} · Tiêu chí: Điểm từ 7.0 trở lên (Đặc biệt học sinh Tốt ≥8.0)`],
         [`Tổng số học sinh: ${list.length} em`],
         [],
         ['STT', 'Họ và tên', 'Lớp', 'Điểm số', 'Phân loại', 'Mô hình tự học', 'Định hướng phát triển']
@@ -4911,9 +4911,9 @@ window.exportSpecialGroupExcel = function(groupType) {
         const isGioi = s.score >= 8.0;
         data.push([
           i + 1, s.name, s.cls, s.score,
-          isGioi ? 'Giỏi (≥8.0)' : 'Khá cao (7.0 - <8.0)',
+          isGioi ? 'Tốt (≥8.0)' : 'Khá cao (7.0 - <8.0)',
           'Tự học nâng cao trên nền tảng số',
-          isGioi ? 'Tiếp cận câu hỏi VDC, đề thi thử thách & nghiên cứu khoa học STEM' : 'Rèn luyện hoàn thiện kiến thức nâng lên mức Giỏi'
+          isGioi ? 'Tiếp cận câu hỏi VDC, đề thi thử thách & nghiên cứu khoa học STEM' : 'Rèn luyện hoàn thiện kiến thức nâng lên mức Tốt'
         ]);
       });
 
