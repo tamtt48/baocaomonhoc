@@ -70,12 +70,10 @@ const server = http.createServer((req, res) => {
 
     const ext = path.extname(resolvedPath).toLowerCase();
     const contentType = MIME[ext] || 'application/octet-stream';
-    const isHtml = ext === '.html';
-    const cacheControl = isHtml
-      ? 'no-cache'
-      : ext === '.js' || ext === '.css'
-        ? 'public, max-age=3600'
-        : 'public, max-age=86400';
+    const isRevalidate = ext === '.html' || ext === '.js' || ext === '.css';
+    const cacheControl = isRevalidate
+      ? 'no-cache, must-revalidate'
+      : 'public, max-age=86400';
 
     res.writeHead(200, {
       'Content-Type': contentType,
