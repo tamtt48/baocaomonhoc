@@ -209,7 +209,7 @@ ul.ins li::before{content:"";position:absolute;left:0;top:.65em;width:7px;height
   body > * { display: none !important; }
   #printArea { display: block !important; position: static !important; width: 100% !important; background: #fff !important; color: #000 !important; font-family: 'Times New Roman', serif !important; }
   #printArea * { visibility: visible !important; }
-  @page { margin: 12mm 15mm; size: A4; }
+  @page { margin: 20mm 15mm 20mm 30mm; size: A4; }
   .page-break { page-break-before: always; }
 }
 @media(max-width:600px){

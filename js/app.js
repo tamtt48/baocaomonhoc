@@ -4113,14 +4113,66 @@ window.exportWord = function(isAll) {
     <head>
       <meta charset='utf-8'>
       <title>Báo cáo chuyên môn - Trường THPT FPT Cần Thơ</title>
+      <!--[if gte mso 9]>
+      <xml>
+        <w:WordDocument>
+          <w:View>Print</w:View>
+          <w:Zoom>100</w:Zoom>
+          <w:DoNotOptimizeForBrowser/>
+        </w:WordDocument>
+      </xml>
+      <![endif]-->
       <style>
-        body { font-family: 'Times New Roman', serif; font-size: 12pt; line-height: 1.45; }
-        table { border-collapse: collapse; }
-        h1, h2, h3, h4 { font-family: 'Times New Roman', serif; }
+        /* Chuẩn khổ giấy A4 & canh lề văn bản hành chính Việt Nam (Nghị định 30/2020/NĐ-CP): Trên 20mm, Phải 15mm, Dưới 20mm, Trái 30mm */
+        @page WordSection1 {
+          size: 210mm 297mm;
+          margin: 20mm 15mm 20mm 30mm;
+          mso-header-margin: 10mm;
+          mso-footer-margin: 10mm;
+          mso-paper-source: 0;
+        }
+        div.WordSection1 {
+          page: WordSection1;
+        }
+        body {
+          font-family: 'Times New Roman', serif;
+          font-size: 13pt;
+          line-height: 1.35;
+          color: #111827;
+          margin: 0;
+          padding: 0;
+        }
+        p {
+          margin: 4pt 0 6pt 0;
+          text-align: justify;
+        }
+        h1, h2, h3, h4 {
+          font-family: 'Times New Roman', serif;
+          page-break-after: avoid;
+          mso-outline-level: 2;
+        }
+        table {
+          border-collapse: collapse;
+          width: 100%;
+          mso-table-lspace: 0pt;
+          mso-table-rspace: 0pt;
+        }
+        tr {
+          page-break-inside: avoid;
+        }
+        th, td {
+          vertical-align: middle;
+        }
+        .page-break {
+          page-break-before: always;
+          clear: both;
+        }
       </style>
     </head>
-    <body>
-      ${fullContent}
+    <body lang="vi">
+      <div class="WordSection1">
+        ${fullContent}
+      </div>
     </body>
     </html>
   `;
