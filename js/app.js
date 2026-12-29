@@ -3701,20 +3701,87 @@ function buildSubjectReportHTML(sb, forPrint) {
         • <strong>Đặc trưng phổ điểm:</strong> Đỉnh phổ điểm rơi vào khoảng <strong>${peakBinLabel} điểm</strong> với <strong>${maxBin} học sinh</strong> (chiếm ${pc(maxBin / sStats.n)} toàn khối).
       </p>
 
-      <!-- KHUNG ĐỒ THỊ VECTOR SVG ĐỘ NÉT CAO (PHỔ ĐIỂM & TỈ LỆ 4 TẦNG) -->
-      <table style="width:100%;border:none;margin:14px 0;page-break-inside:avoid">
+      <!-- KHUNG ĐỒ THỊ NATIVE TABLE (TƯƠNG THÍCH 100% MICROSOFT WORD, WEB & PDF) -->
+      <table style="width:100%;border-collapse:collapse;border:none;margin:14px 0;page-break-inside:avoid">
         <tr>
-          <td style="width:50%;padding:4px;vertical-align:top;border:none">
-            <div style="border:1px solid #cbd5e1;border-radius:6px;padding:8px;background:#fff">
-              <div style="font-size:9.5pt;font-weight:bold;margin-bottom:4px;text-align:center;color:#004f9e">Đồ thị Phổ điểm toàn khối môn ${sb}</div>
-              <div style="height:190px">${getSvgHist(stList, 1, tColors, cfg)}</div>
-            </div>
+          <td style="width:54%;padding:4px;vertical-align:top;border:none">
+            <table style="width:100%;border-collapse:collapse;border:1px solid #cbd5e1;background:#ffffff">
+              <tr>
+                <td colspan="10" style="background:#f1f5f9;padding:6px 8px;font-size:9.5pt;font-weight:bold;text-align:center;color:#004f9e;border-bottom:1px solid #cbd5e1">
+                  Đồ thị Phổ điểm toàn khối môn ${sb}
+                </td>
+              </tr>
+              <tr>
+                ${sBins.map((cnt, bIdx) => {
+                  const bTier = tier((bIdx + 0.5), cfg);
+                  const barColor = bTier === 'gioi' ? '#00904b' : bTier === 'kha' ? '#0054a6' : bTier === 'tb' ? '#d97706' : '#dc2626';
+                  const barH = cnt > 0 ? Math.max(8, Math.round((cnt / (maxBin || 1)) * 120)) : 2;
+                  return `<td style="width:10%;vertical-align:bottom;text-align:center;padding:6px 2px 0;border:none;height:142px">
+                    <div style="font-size:7.5pt;font-weight:bold;color:${cnt > 0 ? barColor : '#94a3b8'};margin-bottom:2px">${cnt}</div>
+                    <table style="width:76%;margin:0 auto;border-collapse:collapse;border:none">
+                      <tr><td bgcolor="${cnt > 0 ? barColor : '#e2e8f0'}" height="${barH}" style="background-color:${cnt > 0 ? barColor : '#e2e8f0'};height:${barH}px;font-size:1px;line-height:${barH}px;border:none">&nbsp;</td></tr>
+                    </table>
+                  </td>`;
+                }).join('')}
+              </tr>
+              <tr>
+                ${sBins.map((_, bIdx) => `<td style="text-align:center;font-size:7pt;color:#475569;padding:4px 1px 6px;border-top:1px solid #64748b;border-left:none;border-right:none;border-bottom:none">${bIdx}–${bIdx + 1}</td>`).join('')}
+              </tr>
+            </table>
           </td>
-          <td style="width:50%;padding:4px;vertical-align:top;border:none">
-            <div style="border:1px solid #cbd5e1;border-radius:6px;padding:8px;background:#fff">
-              <div style="font-size:9.5pt;font-weight:bold;margin-bottom:4px;text-align:center;color:#004f9e">Đồ thị Tỉ lệ 4 tầng học sinh môn ${sb}</div>
-              <div style="height:190px">${getSvgPie(sStats, tColors)}</div>
-            </div>
+          <td style="width:46%;padding:4px;vertical-align:top;border:none">
+            <table style="width:100%;border-collapse:collapse;border:1px solid #cbd5e1;background:#ffffff">
+              <tr>
+                <td colspan="3" style="background:#f1f5f9;padding:6px 8px;font-size:9.5pt;font-weight:bold;text-align:center;color:#004f9e;border-bottom:1px solid #cbd5e1">
+                  Đồ thị Tỉ lệ 4 tầng học sinh môn ${sb} (${sStats.n} HS)
+                </td>
+              </tr>
+              <tr>
+                <td colspan="3" style="padding:10px 10px 6px;border:none">
+                  <table style="width:100%;border-collapse:collapse;border:none;height:20px">
+                    <tr>
+                      ${[
+                        { k: 'gioi', c: '#00904b' },
+                        { k: 'kha', c: '#0054a6' },
+                        { k: 'tb', c: '#d97706' },
+                        { k: 'yeu', c: '#dc2626' }
+                      ].map(t => {
+                        const pct = sStats.n ? Math.round((sStats.c[t.k] / sStats.n) * 100) : 0;
+                        return pct > 0
+                          ? `<td bgcolor="${t.c}" width="${pct}%" height="20" style="width:${pct}%;background-color:${t.c};height:20px;color:#ffffff;font-size:7.5pt;font-weight:bold;text-align:center;border:none">${pct >= 10 ? pct + '%' : ''}</td>`
+                          : '';
+                      }).join('')}
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              ${[
+                { k: 'gioi', label: 'Giỏi', c: '#00904b', rg: `≥ ${f1(cfg.gioi)}` },
+                { k: 'kha', label: 'Khá', c: '#0054a6', rg: `${f1(cfg.kha)}–${f1(cfg.gioi - 0.1)}` },
+                { k: 'tb', label: 'Trung bình', c: '#d97706', rg: `${f1(cfg.tb)}–${f1(cfg.kha - 0.1)}` },
+                { k: 'yeu', label: 'Yếu', c: '#dc2626', rg: `< ${f1(cfg.tb)}` }
+              ].map(t => {
+                const cnt = sStats.c[t.k] || 0;
+                const pct = sStats.n ? Math.round((cnt / sStats.n) * 100) : 0;
+                return `<tr>
+                  <td style="width:32%;padding:5px 6px 5px 10px;font-size:8.5pt;border:none;white-space:nowrap">
+                    <span style="color:${t.c};font-weight:bold">■ ${t.label}</span><br>
+                    <span style="color:#64748b;font-size:7.5pt">(${t.rg})</span>
+                  </td>
+                  <td style="width:42%;padding:5px 4px;border:none;vertical-align:middle">
+                    <table style="width:100%;border-collapse:collapse;border:none;background:#f1f5f9">
+                      <tr>
+                        ${pct > 0 ? `<td bgcolor="${t.c}" width="${pct}%" height="14" style="width:${pct}%;background-color:${t.c};height:14px;font-size:1px;line-height:14px;border:none">&nbsp;</td>` : ''}
+                        <td bgcolor="#f1f5f9" width="${100 - pct}%" height="14" style="width:${100 - pct}%;background-color:#f1f5f9;height:14px;font-size:1px;line-height:14px;border:none">&nbsp;</td>
+                      </tr>
+                    </table>
+                  </td>
+                  <td style="width:26%;padding:5px 10px 5px 4px;font-size:8.5pt;text-align:right;border:none;white-space:nowrap">
+                    <strong style="color:${t.c}">${cnt} HS</strong> (${pct}%)
+                  </td>
+                </tr>`;
+              }).join('')}
+            </table>
           </td>
         </tr>
       </table>
