@@ -2905,7 +2905,7 @@ function parseRows(rows, defCls) {
     }
   }
 
-  let nameCols = [], score = -1, cls = -1, start = 0;
+  let nameCols = [], score = -1, cls = -1, idCol = -1, start = 0;
 
   if (h >= 0) {
     const hd = rows[h].map(lowerNorm);
@@ -2913,7 +2913,9 @@ function parseRows(rows, defCls) {
       if (/^(lớp|lop|class)$/.test(c) || /^(lớp học|tên lớp)$/.test(c)) {
         cls = i;
       } else {
-        const isId = /^(mã|ma\b|id\b|code\b|mssv|sbd|số báo danh)/i.test(c) || /mã học sinh|mã hs/i.test(c);
+        const isStudentId = /^(mssv|sbd|số\s*bd|so\s*bd|số\s*báo\s*danh|so\s*bao\s*danh|mã\s*học\s*sinh|mã\s*hs|mã\s*sv|id\b|code\b)/i.test(c) || /mã\s*học\s*sinh|mã\s*hs|số\s*báo\s*danh/i.test(c);
+        const isId = isStudentId || /^(mã|ma\b)/i.test(c);
+        if (isStudentId && idCol < 0) idCol = i;
         const isName = !isId && (/(họ\s*và\s*tên|họ\s*tên|tên\s*học\s*sinh|họ\s*đệm|họ\s*lót|\bhọ\b|\btên\b|\bho\b|\bten\b|\bname\b)/i.test(c) && !/trường|lớp|cha|mẹ|phụ huynh/i.test(c));
         if (isName) nameCols.push(i);
       }
@@ -2946,6 +2948,7 @@ function parseRows(rows, defCls) {
     nameCols = detected.nameCols;
     cls = detected.cls;
     score = detected.score;
+    idCol = detected.idCol >= 0 ? detected.idCol : -1;
     start = 0;
   }
 
@@ -2975,7 +2978,10 @@ function parseRows(rows, defCls) {
       skipped++;
       continue;
     }
-    items.push({ name, score: Math.round(v * 100) / 100, cls: c });
+    const sbd = idCol >= 0 ? norm(r[idCol]) : '';
+    const item = { name, score: Math.round(v * 100) / 100, cls: c };
+    if (sbd) item.sbd = sbd;
+    items.push(item);
   }
 
   return { items, skipped, absent };
@@ -3005,13 +3011,19 @@ function addItems(items, skipped, absent) {
     return a.cls && !/^(10|11|12)$/.test(a.cls);
   });
 
-  // Khử trùng lặp học sinh theo (Lớp + Họ tên)
-  const seenKeys = new Set();
+  // Chỉ khử trùng lặp khi có mã định danh / SBD trùng nhau.
+  // Hai học sinh cùng tên, cùng lớp, cùng điểm (không có SBD hoặc khác SBD) vẫn là 2 học sinh khác nhau.
+  const seenIds = new Set();
   const uniqueItems = [];
   items.forEach(it => {
-    const k = it.cls + '___' + it.name.toLowerCase();
-    if (!seenKeys.has(k)) {
-      seenKeys.add(k);
+    const sbdKey = it.sbd ? String(it.sbd).trim().toLowerCase() : '';
+    if (sbdKey) {
+      const k = it.cls + '___' + sbdKey;
+      if (!seenIds.has(k)) {
+        seenIds.add(k);
+        uniqueItems.push(it);
+      }
+    } else {
       uniqueItems.push(it);
     }
   });
@@ -3042,7 +3054,11 @@ function addItems(items, skipped, absent) {
     return true;
   });
   absent.forEach(a => data.absent.push(a));
-  items.forEach(i => data.students.push({ id: nextId++, name: i.name, score: i.score, cls: i.cls }));
+  items.forEach(i => {
+    const stObj = { id: nextId++, name: i.name, score: i.score, cls: i.cls };
+    if (i.sbd) stObj.sbd = String(i.sbd).trim();
+    data.students.push(stObj);
+  });
   if (importedGrades.length === 1) {
     currentGrade = importedGrades[0];
     localStorage.setItem('khtn_current_grade', currentGrade);
